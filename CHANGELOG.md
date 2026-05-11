@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Pin reusable workflow references to immutable commit SHAs and add Dependabot
+  for automated version tracking
+
 ### Added
 
 - Dockerfile extending `liquibase/liquibase:5.0.2` with pre-installed database drivers:
