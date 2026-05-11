@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    # For GitHub Actions, "/" is the correct value for 'directory'.
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "ci"
+    cooldown:
+      default-days: 7
+    # Group dependency updates into combined PRs instead of one PR per dependency.
+    groups:
+      # Group 1: All internal EDGE Labs reusable workflows in one PR.
+      edge-labs-internal:
+        patterns:
+          - "easydynamics-edgelabs/*"
+      # Group 2: All third-party actions (actions/checkout, hashicorp/*, etc.) in one PR.
+      third-party:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "easydynamics-edgelabs/*"
